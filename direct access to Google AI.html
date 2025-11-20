@@ -1,80 +1,77 @@
-import React, { useState } from "react";
-
-export default function DanceFormRecommender() {
-  const [answers, setAnswers] = useState({ energy: "", style: "", group: "" });
-  const [result, setResult] = useState(null);
-
-  const handleChange = (e) => {
-    setAnswers({ ...answers, [e.target.name]: e.target.value });
-  };
-
-  const recommendDance = () => {
-    const { energy, style, group } = answers;
-
-    if (!energy || !style || !group) {
-      setResult("Please answer all questions to get a recommendation.");
-      return;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dance Form Recommender</title>
+  <style>
+    body {
+      background: #f3f4f6;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
     }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result {
+      margin-top: 20px;
+      background: #f9fafb;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 18px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
 
-    let suggestion = "";
+  <div class="container">
+    <h1>Dance Form Recommender</h1>
 
-    if (energy === "high" && style === "modern") suggestion = "Hip-Hop";
-    else if (energy === "medium" && style === "classical") suggestion = "Bharatanatyam";
-    else if (energy === "low" && style === "elegant") suggestion = "Ballet";
-    else if (energy === "high" && group === "group") suggestion = "Bhangra";
-    else if (style === "latin") suggestion = "Salsa";
-    else suggestion = "Contemporary";
+    <label>Your energy level:</label>
+    <select id="energy">
+      <option value="">Select</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
 
-    setResult(`You might enjoy learning: ${suggestion}`);
-  };
-
-  return (
-    <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6">
-      <h1 className="text-4xl font-bold mb-6">Dance Form Recommender</h1>
-      <div className="bg-white shadow-xl rounded-2xl p-6 w-full max-w-xl space-y-4">
-        <div>
-          <label className="block font-semibold mb-1">Your energy level:</label>
-          <select name="energy" onChange={handleChange} className="w-full p-2 rounded-xl border">
-            <option value="">Select</option>
-            <option value="high">High</option>
-            <option value="medium">Medium</option>
-            <option value="low">Low</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block font-semibold mb-1">Preferred dance style:</label>
-          <select name="style" onChange={handleChange} className="w-full p-2 rounded-xl border">
-            <option value="">Select</option>
-            <option value="modern">Modern</option>
-            <option value="classical">Classical</option>
-            <option value="elegant">Elegant</option>
-            <option value="latin">Latin</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block font-semibold mb-1">Do you prefer solo or group dancing?</label>
-          <select name="group" onChange={handleChange} className="w-full p-2 rounded-xl border">
-            <option value="">Select</option>
-            <option value="solo">Solo</option>
-            <option value="group">Group</option>
-          </select>
-        </div>
-
-        <button
-          onClick={recommendDance}
-          className="bg-blue-600 text-white px-4 py-2 rounded-xl shadow hover:bg-blue-700"
-        >
-          Get Recommendation
-        </button>
-
-        {result && (
-          <div className="mt-4 bg-gray-50 p-4 rounded-xl text-lg font-semibold text-center">
-            {result}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
+    <label>Preferred dance style:</label>
+    <select id="style">
